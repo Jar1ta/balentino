@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Quieres ser mi San Valentín?</title>
+
+    <style>
+      body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+      }
+
+      #container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 10;
+        width: min(520px, 92vw);
+      }
+
+      .step {
+        display: none;
+      }
+      .step.active {
+        display: block;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        font-size: 18px;
+        transition: 0.2s;
+      }
+
+      .primaryBtn {
+        background: #ff4d6d;
+        color: white;
+      }
+
+      #yesBtn {
+        background: red;
+        color: white;
+        position: relative;
+        z-index: 5;
+      }
+
+      #noBtn {
+        background: gray;
+        color: white;
+        position: relative;
+        z-index: 1;
+      }
+
+      #final {
+        display: none;
+        font-size: 26px;
+      }
+
+      /* GIFs tristes PEGADOS */
+      .triste {
+        position: fixed;
+        width: 120px;
+        height: 120px;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.95;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="container">
+      <img src="4700f51c48d41104e541459743db42ae.gif" width="120" alt="corazón" />
+      <br />
+
+      <!-- =========================
+           PASO 1 (TÚ EDITAS ESTE HTML)
+           ========================= -->
+      <div id="step1" class="step active">
+        <h2>👋 Holaaa</h2>
+        <p>
+          Quién diría que, en 2018 te conocí, y ahora, 8 años después, nos atrevemos (con ayuda tuya jeje) a formar algo tan lindo como lo estamos teniendo ahora. Realmente contigo la paso muy bien, eres hermosa, por dentro y por fuera, y no es con nadie más que quiero vivir lo que vivo contigo actualmente 
+        </p>
+
+        <button id="btnToStep2" class="primaryBtn">Siguiente ➜</button>
+      </div>
+
+      <!-- =========================
+           PASO 2 (TÚ EDITAS ESTE HTML)
+           ========================= -->
+      <div id="step2" class="step">
+        <h2>💌 Antes de....</h2>
+        <p>
+          Quiero que sepas lo mucho que te quiero Nina, lo mucho que me haces feliz, lo mucho que me gusta tu sonrisa, tu risa, tu forma de ser, tu forma de hablar, tu forma de caminar, tu forma de mirar, tu forma de ser tan linda conmigo, tu forma de ser tan linda con los demás (cuando quieres JASJDSADJ), tu forma de ser tan linda con el mundo... en fin, lo mucho que me gustas y lo mucho que te quiero. Eres mi persona favorita en el mundo y no puedo esperar para seguir conociéndote más y más cada día. Gracias por ser tú y por hacerme tan feliz.
+        </p>
+
+        <button id="btnBack1">⟵ Atrás</button>
+        <button id="btnToStep3" class="primaryBtn">Siguiente ➜</button>
+      </div>
+
+      <!-- =========================
+           PASO 3 (LA PREGUNTA / JUEGO)
+           ========================= -->
+      <div id="step3" class="step">
+        <h1>💖 Wawa, ¿Quieres ser mi San Valentín? 💖</h1>
+
+        <button id="yesBtn">Sí</button>
+        <button id="noBtn">No</button>
+
+        <div id="final">
+          <img src="LOVEU.gif" width="120" alt="love" />
+          <br />
+
+          <h2>🎉 YUPIIIIIIIIIIIIIIIIIIIII 💗💗💗💗💗 🎉</h2>
+          <p>
+            Nos vemos en <span id="lugar"></span>
+            el <span id="fecha"></span>
+            a las <span id="hora"></span>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =========================
+      // Navegación de pasos
+      // =========================
+      const step1 = document.getElementById('step1');
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+
+      const btnToStep2 = document.getElementById('btnToStep2');
+      const btnBack1 = document.getElementById('btnBack1');
+      const btnToStep3 = document.getElementById('btnToStep3');
+
+      function showStep(stepEl) {
+        [step1, step2, step3].forEach((s) => s.classList.remove('active'));
+        stepEl.classList.add('active');
+      }
+
+      btnToStep2.onclick = () => showStep(step2);
+      btnBack1.onclick = () => showStep(step1);
+      btnToStep3.onclick = () => showStep(step3);
+
+      // =========================
+      // Tu lógica Sí/No (la que ya tenías)
+      // =========================
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const final = document.getElementById('final');
+
+      let size = 18;
+
+      const gifsTristes = ['1.gif', '2.gif', '3.gif', '4.gif', '5.gif'];
+
+      function agregarGifTristePegado() {
+        const gif = document.createElement('img');
+        const gifRandom =
+          gifsTristes[Math.floor(Math.random() * gifsTristes.length)];
+
+        gif.src = gifRandom;
+        gif.className = 'triste';
+
+        const margen = 20;
+        const w = 120;
+        const h = 120;
+
+        const maxX = window.innerWidth - w - margen;
+        const maxY = window.innerHeight - h - margen;
+
+        gif.style.left = Math.max(margen, Math.random() * maxX) + 'px';
+        gif.style.top = Math.max(margen, Math.random() * maxY) + 'px';
+
+        document.body.appendChild(gif);
+      }
+
+      function limpiarGifsTristes() {
+        document.querySelectorAll('.triste').forEach((el) => el.remove());
+      }
+
+      noBtn.onclick = () => {
+        const frases = [
+          'seguuuuuuuuuuuura?',
+          'mi cocorito :( )',
+          'no llegaré tarde....  casi nunca ⏰',
+          'podemos pedir sushi si no quieres salir 🍕💘',
+          'dale síiiii, no seas cruel u u',
+          'mi corazoncito no aguanta otro no 💔',
+          'Te invito un cafecito primero ☕💕',
+          'con el corazón:(  no con el mouse 🖱️',
+          'mi mami ya estaba ilusionada 😔',
+          'te cuento un chisme bueno jeje',
+          'si dices que no, llueve 🌧️',
+          'daaaale, que soy buena persona… a veces 😇',
+          'te debo un chocolate ',
+          'al botón le duele cada vez que lo apretas 😭',
+          'si poner que sí puede que mejoren mis memes ',
+          'Última oportunidad antes del drama 😔🎭',
+          'no seas asíiiii… mira qué lindo botón rojo ❤️'
+        ];
+
+        noBtn.innerText = frases[Math.floor(Math.random() * frases.length)];
+
+        agregarGifTristePegado();
+
+        size += 15;
+        yesBtn.style.fontSize = size + 'px';
+        yesBtn.style.padding = size / 2 + 'px ' + size + 'px';
+
+        const currentTop = parseInt(yesBtn.style.top || 0);
+        const currentLeft = parseInt(yesBtn.style.left || 0);
+
+        yesBtn.style.position = 'relative';
+        yesBtn.style.top = currentTop + 25 + 'px';
+        yesBtn.style.left = currentLeft + 25 + 'px';
+        yesBtn.style.zIndex = 10;
+
+        noBtn.style.zIndex = 1;
+      };
+
+      yesBtn.onclick = () => {
+        limpiarGifsTristes();
+
+        const lugar =
+          'Parque bicentenario para colorear (sujeto a cambios obviamente mi bb)';
+        const fecha = '14 de Febrero';
+        const hora = '7 AM NONSTOP JEJE';
+
+        document.getElementById('lugar').innerText = lugar;
+        document.getElementById('fecha').innerText = fecha;
+        document.getElementById('hora').innerText = hora;
+
+        final.style.display = 'block';
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+      };
+    </script>
+  </body>
+</html>
